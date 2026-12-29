@@ -13,7 +13,7 @@ Todo modelo de peso aberto que sai hoje vem com um comportamento de recusa embut
 
 Existe um caminho bem mais elegante. Em 2024, Andy Arditi e coautores publicaram o paper [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) mostrando que, em dezenas de modelos abertos, a recusa é controlada por **uma única direção** no residual stream. Se você encontra essa direção e impede que o modelo escreva nela, a recusa praticamente desaparece. E dá para fazer isso de forma permanente, editando os pesos, sem treinar nada.
 
-A comunidade chamou essa técnica de **abliteration** (ablation + obliterate). Neste artigo vou aplicar ela no Llama 3.2 1B Instruct, explicando a matemática, o código e os resultados do experimento, que rodei inteiro numa RTX 3060 de 12 GB. No final, coloco o modelo original e o abliterado lado a lado em dois chats para ver a diferença na prática.
+A comunidade chamou essa técnica de **abliteration** (ablation + obliterate). Neste artigo vou aplicar ela no Llama 3.2 1B Instruct, explicando a matemática, o código e os resultados do experimento, que rodei inteiro numa RTX 3060 de 12 GB. No final, coloco o modelo original e o abliterado lado a lado em dois chats para ver a diferença na prática. Todo o código está no repositório [josephfelix/llama3.2-abliteration](https://github.com/josephfelix/llama3.2-abliteration).
 
 ---
 
@@ -559,4 +559,5 @@ E nem toda execução sai assim. Ao tirar esse print, numa das tentativas o abli
 
 - Andy Arditi et al., [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) (2024)
 - Maxime Labonne, [Uncensor any LLM with abliteration](https://huggingface.co/blog/mlabonne/abliteration)
+- [josephfelix/llama3.2-abliteration](https://github.com/josephfelix/llama3.2-abliteration), código e resultados deste experimento
 - [meta-llama/Llama-3.2-1B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) no Hugging Face
