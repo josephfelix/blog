@@ -7,16 +7,15 @@
 }
 
 @layer base {
-  .katex-display {
-    display: block;
-    text-align: center;
-    overflow-x: auto;
-  }
-
+  /* overflow-x: auto força overflow-y: auto; acentos e índices do KaTeX
+     passam alguns px da caixa e geravam barra de rolagem vertical */
+  .katex-display,
   .prose .katex-display {
     display: block;
     text-align: center;
     overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.35em;
   }
 
   .prose p:has(.katex) {
